@@ -5,7 +5,12 @@
     box-sizing: border-box;
 }
 body{
+    
     font-family: "Roboto",sans-serif;
+}
+/* decida suave*/
+html{
+    scroll-behavior: smooth;
 }
 /* inicio nav*/
 .nav{
@@ -14,6 +19,9 @@ body{
     width: 100%;
     display: flex;
     justify-content: flex-end;
+    position: sticky;
+    top: 0;
+    z-index: 9999; /* deixa o container mais a frente*/
 }
 .nav-list{
     display: flex;
@@ -24,11 +32,33 @@ body{
 .nav-list a{
     padding: 20px;
     text-decoration: none;
-    color: #a4a4a4;
-}
-.nav-list a:hover{
     color: #f4f4f4;
 }
+.nav-list a:hover{
+    color: #ff6804;
+}
+#titulo-digitando{
+    font-family: "Silkscreen", "Roboto",Arial, Helvetica, sans-serif;
+    color: #ff6804;
+}
+/* Efeito de digitação */
+#titulo-digitando::after {
+  content: '|'; /* Conteúdo do cursor */
+  margin-left: 5px;
+  opacity: 1;
+  animation: pisca .7s infinite; /* Aplica a animação 'pisca' */
+}
+
+/* Animação do cursor piscando */
+@keyframes pisca {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
 /* fim nav */
 
 /* inicio main */
@@ -37,9 +67,13 @@ body{
     background-color: #a4a4a4;
     height: calc(100vh - 80px);
     display: flex;
-    background-image: url("../img/programador.png");
+    background-image: url("../img/Design\ sem\ nome\ \(1\).png");
     align-items: center;
     padding-left: 10% ;
+}
+.destaque{
+    color: #ff6804;
+
 }
 .main h1{
     color: #fff;
@@ -48,13 +82,13 @@ body{
 .main p{
     font-size: 24px;
     font-style: italic;
-    color: #1e96fc;
+    color: #ffffff;
     margin-top: 10px;
     margin-bottom: 35px;
 }
 .call-to-action{
     cursor: pointer;
-    background-color: #fff;
+    background-color: #ff6804;
     border: 0;
     padding: 14px;
     border-radius: 4px;
@@ -62,17 +96,19 @@ body{
     transition: 0.9s;
 }
 .call-to-action:hover{
+    color: #f4f4f4;
     transform: scale(1.1);
 }
 /* final main */
 /* começo sobre*/
 .sobre{
+    color: #fff;
     padding-right: 10%;
     padding-left: 10%;
     padding-top: 80px;
     padding-bottom: 80px;
     width: 100%;
-    background-color: #fff;
+    background-color: #222121;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -173,8 +209,10 @@ footer{
         font-size: 40px;
     }
     .sobre img{
+        border-radius: 80px;
         padding-top: 20px;
         max-width: 80%;
+        padding-bottom: 20px;
     }
     /*projetos*/
     .projetos img{

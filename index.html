@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/estilos.css">
     <title>Meus Projetos</title>
@@ -28,9 +29,10 @@
     <!--inicio main-->
     <section class="main" id="home">
         <div>
-        <h1>Olá, seja bem-vindo</h1>
-        <p>Esse é o meu site de projetos</p>
-        <a href="#"><button class="call-to-action">Veja meus projetos</button></a>
+            
+        <h1 id="titulo-digitando">Olá, seja bem-vindo</h1>
+        <p>Bem-vindo ao meu portilófio</p>
+        <a href="https://github.com/WesRush" target="_blank"><button class="call-to-action">Veja meus projetos</button></a>
         </div>
     </section>
      <!--final main-->
@@ -38,9 +40,19 @@
       <section class="sobre" id="sobre">
         <div>
             <h2>Sobre</h2>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quos, aspernatur veniam recusandae perferendis fuga praesentium vel quae est eum non, saepe consequuntur earum dolor sed hic, nobis nostrum autem ea?</p>
+            <p>Olá! Sou <strong class="destaque">Weslley Gualberto do Carmo Silva</strong>, estudante de <strong class="destaque">Análise e Desenvolvimento
+                 de Sistemas</strong>  e em constante evolução na área de tecnologia. Iniciei minha jornada 
+                 pelo back-end com Java, pela força que a linguagem tem no mercado e também pela 
+                 curiosidade em explorar um ecossistema tão consolidado.</p>
             <br><br>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quos magnam quas accusamus, porro eius autem sint cumque ad. Facere, quos quia cum officiis delectus deserunt expedita maiores minima! Labore, nostrum?</p>
+            <p>Minha meta é me tornar um <strong class="destaque"> desenvolvedor fullstack sólido</strong>, entendendo bem cada camada de um sistema, mas com o olhar de quem pretende ir além do 
+                desenvolvimento no futuro. Tenho interesse em <strong class="destaque">Engenharia de Software</strong> e em aprofundar meu entendimento sobre produto e gestão em tecnologia.</p>
+                <br><br>
+                <p>Atualmente, me sinto mais confortável com Java e frameworks como Spring Boot, mas não me limito a uma única linguagem. Se o projeto pede Python,
+                 JavaScript, ou até mesmo frontend e design, sigo explorando com naturalidade — gosto de aprender em diferentes contextos e me adaptar às demandas.</p>
+                 <br><br>
+                 <p>O que me define é estar sempre em movimento: nunca parado, sempre estudando, participando de cursos, projetos acadêmicos e pessoais, buscando 
+                    me aproximar cada vez mais das práticas do mercado e do desenvolvimento de soluções reais. </p>
         </div>
         <img src="img/foto-pc.png" alt="Eu estou programando!">
       </section>
@@ -56,12 +68,27 @@
         <div class="projetos-lista">
             <img src="img/projeto1.png" alt="Meu projeto 01">
             <img src="img/projeto2.png" alt="Meu projeto 02">
-            <img src="img/projeto2.png" alt="Meu projeto 03">
+            <img src="img/projeto3.png" alt="Meu projeto 03">
         </div>
         <a href="#"><button class="action">Fale comigo!</button></a>
       </section>
       <footer>
         <p>Desenvolvido por Weslley Silva - Todos os direitos reservado &copy;</p>
       </footer>
+      <script>
+        function ativaLetra(elemento){
+          const arrTexto = elemento.innerHTML.split('');
+          elemento.innerHTML = '';
+          arrTexto.forEach((letra, i) => {
+            setTimeout(() => {
+              elemento.innerHTML += letra;
+            }, 90 * i); // 150ms é a velocidade da digitação
+          });
+        }
+
+        const titulo = document.querySelector('#titulo-digitando');
+        titulo.innerHTML = 'Olá mundo!'; // Define o texto aqui
+        ativaLetra(titulo);
+      </script>
 </body>
 </html>
