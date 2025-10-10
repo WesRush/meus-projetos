@@ -14,7 +14,9 @@ html{
 }
 /* inicio nav*/
 .nav{
-    background-color: #000;
+    font-family: "Silkscreen","Rationale",Arial, Helvetica, sans-serif;
+    font-weight: lighter;
+    background-color: #020100;
     height: 80px;
     width: 100%;
     display: flex;
@@ -35,21 +37,28 @@ html{
     color: #f4f4f4;
 }
 .nav-list a:hover{
-    color: #ff6804;
+    transition: 0.5s;
+    color: #00ff2a;
 }
 #titulo-digitando{
     font-family: "Silkscreen", "Roboto",Arial, Helvetica, sans-serif;
-    color: #ff6804;
+    color: #00ff2a;
+    font-weight: bold;
 }
-/* Efeito de digitação */
-#titulo-digitando::after {
-  content: '|'; /* Conteúdo do cursor */
+#titulo-digitando2{
+    font-family: "Rationale",Arial, Helvetica, sans-serif;
+    color: #f4f4f4;
+}
+/* Efeito de digitação para ambos os elementos */
+#titulo-digitando::after,
+#titulo-digitando2::after {
+  content: '|';
   margin-left: 5px;
   opacity: 1;
-  animation: pisca .7s infinite; /* Aplica a animação 'pisca' */
+  animation: pisca .7s infinite;
 }
 
-/* Animação do cursor piscando */
+/* Animação do cursor piscando (declarada apenas uma vez) */
 @keyframes pisca {
   0%, 100% {
     opacity: 1;
@@ -58,7 +67,6 @@ html{
     opacity: 0;
   }
 }
-
 /* fim nav */
 
 /* inicio main */
@@ -67,12 +75,12 @@ html{
     background-color: #a4a4a4;
     height: calc(100vh - 80px);
     display: flex;
-    background-image: url("../img/Design\ sem\ nome\ \(1\).png");
+    background-image: url("../img/Design\ sem\ nome.png");
     align-items: center;
     padding-left: 10% ;
 }
 .destaque{
-    color: #ff6804;
+    color: #00ff2a;
 
 }
 .main h1{
@@ -87,8 +95,9 @@ html{
     margin-bottom: 35px;
 }
 .call-to-action{
+    font-family: "Rationale",Arial, Helvetica, sans-serif;
     cursor: pointer;
-    background-color: #ff6804;
+    background-color: #00ff2a;
     border: 0;
     padding: 14px;
     border-radius: 4px;
@@ -102,13 +111,14 @@ html{
 /* final main */
 /* começo sobre*/
 .sobre{
+    font-family: "Roboto",Arial, Helvetica, sans-serif;
     color: #fff;
     padding-right: 10%;
     padding-left: 10%;
     padding-top: 80px;
     padding-bottom: 80px;
     width: 100%;
-    background-color: #222121;
+    background-color: #020100;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -122,12 +132,15 @@ html{
     border-radius:8px;
 }
 .sobre h2{
+    
+    font-family: "Silkscreen","Rationale",Arial, Helvetica, sans-serif;
     font-size: 32px;
     margin-bottom: 14px;
 }
 /* fim sobre*/
 /* inicio projetos */ 
 .projetos{
+    background-color: #6aaa1b;
    width: 100%;
    display: flex;
    flex-direction: column;
@@ -137,11 +150,14 @@ html{
 
 }
 .projetos h2{
-    font-size: 32px;
+    font-family: "Silkscreen","Rationale",Arial, Helvetica, sans-serif;
+    font-size: 52px;
     margin-bottom: 8px;
     margin-top: 20px;
 }
 .projetos p{
+    font-family: "Rationale",Arial, Helvetica, sans-serif;
+    font-size: 22px;
     margin-bottom: 40px;
     font-style: italic;
 }

@@ -6,7 +6,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Rationale&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="css/estilos.css">
     <title>Meus Projetos</title>
 </head>
@@ -18,7 +20,7 @@
                 <a href="#home">Home</a>
             </li>
             <li>
-                <a href="#sobre">Sobre</a>
+                <a href="#sobre">Quem sou eu</a>
             </li>
             <li>
                 <a href="#projetos">Projetos</a>
@@ -30,8 +32,8 @@
     <section class="main" id="home">
         <div>
             
-        <h1 id="titulo-digitando">Olá, seja bem-vindo</h1>
-        <p>Bem-vindo ao meu portilófio</p>
+        <h1 id="titulo-digitando"></h1>
+        <p id="titulo-digitando2">Bem-vindo ao meu portilófio</p>
         <a href="https://github.com/WesRush" target="_blank"><button class="call-to-action">Veja meus projetos</button></a>
         </div>
     </section>
@@ -39,22 +41,19 @@
       <!--inicio sobre-->
       <section class="sobre" id="sobre">
         <div>
-            <h2>Sobre</h2>
+            <h2>Quem sou eu</h2>
             <p>Olá! Sou <strong class="destaque">Weslley Gualberto do Carmo Silva</strong>, estudante de <strong class="destaque">Análise e Desenvolvimento
                  de Sistemas</strong>  e em constante evolução na área de tecnologia. Iniciei minha jornada 
                  pelo back-end com Java, pela força que a linguagem tem no mercado e também pela 
                  curiosidade em explorar um ecossistema tão consolidado.</p>
             <br><br>
-            <p>Minha meta é me tornar um <strong class="destaque"> desenvolvedor fullstack sólido</strong>, entendendo bem cada camada de um sistema, mas com o olhar de quem pretende ir além do 
-                desenvolvimento no futuro. Tenho interesse em <strong class="destaque">Engenharia de Software</strong> e em aprofundar meu entendimento sobre produto e gestão em tecnologia.</p>
-                <br><br>
-                <p>Atualmente, me sinto mais confortável com Java e frameworks como Spring Boot, mas não me limito a uma única linguagem. Se o projeto pede Python,
-                 JavaScript, ou até mesmo frontend e design, sigo explorando com naturalidade — gosto de aprender em diferentes contextos e me adaptar às demandas.</p>
-                 <br><br>
-                 <p>O que me define é estar sempre em movimento: nunca parado, sempre estudando, participando de cursos, projetos acadêmicos e pessoais, buscando 
+            <p>Minha meta é me tornar um <strong class="destaque"> desenvolvedor fullstack </strong>sólido, entendendo bem cada camada de um sistema, mas com o olhar de quem pretende ir além do 
+                desenvolvimento no futuro. Tenho interesse em <strong class="destaque">Engenharia de Software</strong> e em aprofundar meu entendimento sobre <strong class="destaque">produto e gestão em tecnologia</strong>.</p>
+                <br><br
+                 <p>O que me define é o movimento. Nunca estar parado, sempre estudando, participando de cursos, projetos acadêmicos e pessoais, buscando 
                     me aproximar cada vez mais das práticas do mercado e do desenvolvimento de soluções reais. </p>
         </div>
-        <img src="img/foto-pc.png" alt="Eu estou programando!">
+        <img src="img/eu.jpg" alt="Foto minha">
       </section>
       <!--fim sobre-->
       <section class="projetos" id="projetos">
@@ -75,20 +74,64 @@
       <footer>
         <p>Desenvolvido por Weslley Silva - Todos os direitos reservado &copy;</p>
       </footer>
-      <script>
-        function ativaLetra(elemento){
-          const arrTexto = elemento.innerHTML.split('');
-          elemento.innerHTML = '';
-          arrTexto.forEach((letra, i) => {
+     <script>
+    // --- EFEITO DE DIGITAÇÃO PARA O TÍTULO PRINCIPAL ---
+    function ativaLetra(elemento, texto) {
+        const arrTexto = texto.split('');
+        elemento.innerHTML = '';
+        arrTexto.forEach((letra, i) => {
             setTimeout(() => {
-              elemento.innerHTML += letra;
-            }, 90 * i); // 150ms é a velocidade da digitação
-          });
+                elemento.innerHTML += letra;
+            }, 150 * i); // Velocidade para o primeiro título
+        });
+    }
+
+    const tituloPrincipal = document.querySelector('#titulo-digitando');
+    ativaLetra(tituloPrincipal, 'Boas-Vindas!');
+
+
+    // --- EFEITO DE DIGITAÇÃO COM TROCA DE FRASES PARA O SEGUNDO TÍTULO ---
+    const subtitulo = document.querySelector('#titulo-digitando2');
+    const frases = [
+        'Esse é o meu portifólio',
+        'Esse é o meu mundo'
+    ];
+    let fraseAtualIndex = 0;
+    let caractereAtualIndex = 0;
+    let apagando = false;
+
+    function cicloDeDigitacao() {
+        const fraseCompleta = frases[fraseAtualIndex];
+
+        if (apagando) {
+            // Se estiver apagando, remove um caractere
+            subtitulo.textContent = fraseCompleta.substring(0, caractereAtualIndex - 1);
+            caractereAtualIndex--;
+        } else {
+            // Se estiver digitando, adiciona um caractere
+            subtitulo.textContent = fraseCompleta.substring(0, caractereAtualIndex + 1);
+            caractereAtualIndex++;
         }
 
-        const titulo = document.querySelector('#titulo-digitando');
-        titulo.innerHTML = 'Olá mundo!'; // Define o texto aqui
-        ativaLetra(titulo);
-      </script>
+        // Condições para mudar o estado (digitando/apagando)
+        if (!apagando && caractereAtualIndex === fraseCompleta.length) {
+            // Terminou de digitar, espera um pouco e começa a apagar
+            apagando = true;
+            setTimeout(cicloDeDigitacao, 2000); // Pausa de 2 segundos com a frase na tela
+            return;
+        } else if (apagando && caractereAtualIndex === 0) {
+            // Terminou de apagar, troca de frase e começa a digitar a próxima
+            apagando = false;
+            fraseAtualIndex = (fraseAtualIndex + 1) % frases.length; // Loop entre as frases
+        }
+
+        // Define a velocidade da próxima letra/ação
+        const velocidade = apagando ? 10 : 50; // Apaga mais rápido (50ms), digita mais devagar (90ms)
+        setTimeout(cicloDeDigitacao, velocidade);
+    }
+
+    // Inicia o ciclo para o segundo título
+    cicloDeDigitacao();
+</script>
 </body>
 </html>
