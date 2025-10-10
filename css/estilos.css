@@ -201,8 +201,11 @@ footer{
 /* responsividade*/
 @media(max-width: 1050px){
     /*main*/
+    .nav-list{
+        font-size: 11px;
+    }
     .main h1{
-        font-size: 36px;
+        font-size: 30px;
     }
     .main p{
         font-size: 18px;
@@ -212,6 +215,8 @@ footer{
     }
     /*sobre*/
     .sobre{
+        align-content: center;
+        justify-content: center;
         flex-direction: column;
         padding-top: 80px;
         padding-left: 0;
@@ -231,11 +236,17 @@ footer{
         padding-bottom: 20px;
     }
     /*projetos*/
+    .projetos h2{
+        font-size: 30px;
+    }
+    .projetos p{
+        font-size: 15px;
+    }
     .projetos img{
         width: 27%;
     }
     footer{
         flex-direction: column;
-        font-size: 12px;
+        font-size: 11px;
     }
 }
