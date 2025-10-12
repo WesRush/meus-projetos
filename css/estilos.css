@@ -129,7 +129,7 @@ html{
 }
 .sobre img{
     max-width: 450px;
-    border-radius:8px;
+    border-radius:800px;
 }
 .sobre h2{
     
@@ -275,7 +275,7 @@ footer{
         font-size: 40px;
     }
     .sobre img{
-        border-radius: 80px;
+        border-radius: 800px;
         padding-top: 20px;
         max-width: 80%;
         padding-bottom: 20px;

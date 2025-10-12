@@ -16,9 +16,9 @@
 Este é o repositório do meu primeiro portfólio pessoal. O objetivo principal é criar uma vitrine digital para meus trabalhos mais relevantes.
 As seções principais incluem:
 
-* **Início:** Uma breve apresentação sobre mim.
-* **Sobre:** Mais detalhes sobre minha jornada profissional, paixões e competências.
-* **Projetos:** Uma galeria com os projetos que desenvolvi.
+* **Home:** Composto por um banner e uma animação de entrada.
+* **Quem sou eu:** Mais detalhes sobre minha jornada.
+* **Projetos:** Uma galeria com os últimos projetos que desenvolvi.
 
 ## 🔗 Acesso ao Projeto
 
