@@ -258,7 +258,7 @@ footer{
     .main{
         background-size: cover;
     }
-}
+
     /*sobre*/
     .sobre{
         align-content: center;
@@ -276,6 +276,7 @@ footer{
         font-size: 40px;
     }
     .sobre img{
+        
         border-radius: 800px;
         padding-top: 20px;
         max-width: 80%;
@@ -324,4 +325,6 @@ footer{
     .projeto-item {
         width: 90%;
     }   
+
+}
 }
